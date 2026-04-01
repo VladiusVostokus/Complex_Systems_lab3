@@ -14,14 +14,18 @@ public class Main {
 
     public static void main() throws SQLException {
         Connection conn = null;
+        Statement stmt = null;
         try {
             conn = DriverManager.getConnection(URL, "sa", "");
+            stmt = conn.createStatement();
             if (conn != null) {
                 System.out.print("Connect to database");
             }
+            stmt.execute(CREATE_TABLE);
             conn.close();
         } catch (SQLException e) {
             e.printStackTrace();
+            conn.close();
         }
     }
 }
