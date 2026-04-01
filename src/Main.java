@@ -8,12 +8,10 @@ public class Main {
                 first_name     VARCHAR(20),
                 last_name      VARCHAR(25),
                 house_number INT,
-                email           VARCHAR(25),
-                phone_number   VARCHAR(20)
             )
         """;
     static String INSERT_VALUE = """
-            INSERT INTO Users(first_name) VALUES('Vlad');
+            INSERT INTO Users(first_name, last_name, house_number) VALUES(?, ?, ?);
             """;
     static String SELECT = """
             SELECT * FROM Users;
