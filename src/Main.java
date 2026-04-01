@@ -1,7 +1,7 @@
 import java.sql.*;
 
 public class Main {
-    static String URL = "jdbc:h2:~/test";
+    static String URL = "jdbc:h2:mem:test";
     public static void main() throws SQLException {
         Connection conn = null;
         try {
