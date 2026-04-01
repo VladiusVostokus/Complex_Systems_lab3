@@ -1,3 +1,7 @@
 *.class
 *.txt
 .vscode
+*.xml
+*.jar
+lib
+bin
