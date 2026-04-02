@@ -49,6 +49,7 @@ public class T extends Thread {
         int houseId = generateRandom(100, 1000);
         PreparedStatement s = conn.prepareStatement(this.update);
         s.setInt(1, houseId);
+        s.executeUpdate();
     }
 
     private int generateRandom(int rangeMin, int rangeMax) {
