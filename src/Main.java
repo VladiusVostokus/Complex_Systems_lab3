@@ -34,10 +34,10 @@ public class Main {
 
         int n = 4;
 
-        T t1 = new T(conn, QUERIES, firstNames, lastNames, n);
-        T t2 = new T(conn, QUERIES, firstNames, lastNames, n);
-        T t3 = new T(conn, QUERIES, firstNames, lastNames, n);
-        T t4 = new T(conn, QUERIES, firstNames, lastNames, n);
+        T t1 = new T(conn, QUERIES, firstNames, lastNames, n, 1);
+        T t2 = new T(conn, QUERIES, firstNames, lastNames, n, 2);
+        T t3 = new T(conn, QUERIES, firstNames, lastNames, n, 3);
+        T t4 = new T(conn, QUERIES, firstNames, lastNames, n, 4);
         try {
             stmt = conn.createStatement();
             if (conn != null) {

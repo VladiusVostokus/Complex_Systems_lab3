@@ -8,8 +8,8 @@ public class T extends Thread {
     private Random rand;
     private String insert, update;
     private String[] firstNames, lastNames;
-    private int N;
-    public T(Connection c, String[] queries, String[] firstNames, String[] lastNames, int n) {
+    private int N, id;
+    public T(Connection c, String[] queries, String[] firstNames, String[] lastNames, int n, int id) {
         this.conn = c;
         this.rand = new Random();
         this.insert = queries[0];
@@ -17,10 +17,12 @@ public class T extends Thread {
         this.firstNames = firstNames;
         this.lastNames = lastNames;
         this.N = n;
+        this.id = id;
     }
 
     @Override
     public void run() {
+        System.out.printf("Start thread %d\n", this.id);
         try {
             for (int i = 0; i < this.N; i++){
                 this.insertValues();
@@ -29,6 +31,7 @@ public class T extends Thread {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+        System.out.printf("Finish thread %d\n", this.id);
     }
 
     public void insertValues() throws SQLException {
