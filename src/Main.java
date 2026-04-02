@@ -1,7 +1,7 @@
 import java.sql.*;
 
 public class Main {
-    static String URL = "jdbc:h2:mem:test";
+    static String URL = "jdbc:h2:mem:test;DB_CLOSE_DELAY=-1";
     static String CREATE_TABLE = """
             CREATE TABLE IF NOT EXISTS Users (
                 id INT AUTO_INCREMENT PRIMARY KEY,
