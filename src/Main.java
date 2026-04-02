@@ -32,10 +32,12 @@ public class Main {
         String[] QUERIES = {INSERT_VALUE, UPDATE_VALUE};
         conn = DriverManager.getConnection(URL, "sa", "");
 
-        T t1 = new T(conn, QUERIES, firstNames, lastNames);
-        T t2 = new T(conn, QUERIES, firstNames, lastNames);
-        T t3 = new T(conn, QUERIES, firstNames, lastNames);
-        T t4 = new T(conn, QUERIES, firstNames, lastNames);
+        int n = 4;
+
+        T t1 = new T(conn, QUERIES, firstNames, lastNames, n);
+        T t2 = new T(conn, QUERIES, firstNames, lastNames, n);
+        T t3 = new T(conn, QUERIES, firstNames, lastNames, n);
+        T t4 = new T(conn, QUERIES, firstNames, lastNames, n);
         try {
             stmt = conn.createStatement();
             if (conn != null) {

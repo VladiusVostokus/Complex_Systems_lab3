@@ -8,20 +8,24 @@ public class T extends Thread {
     private Random rand;
     private String insert, update;
     private String[] firstNames, lastNames;
-    public T(Connection c, String[] queries, String[] firstNames, String[] lastNames ) {
+    private int N;
+    public T(Connection c, String[] queries, String[] firstNames, String[] lastNames, int n) {
         this.conn = c;
         this.rand = new Random();
         this.insert = queries[0];
         this.update = queries[1];
         this.firstNames = firstNames;
         this.lastNames = lastNames;
+        this.N = n;
     }
 
     @Override
     public void run() {
         try {
-            this.insertValues();
-            this.updateValues();
+            for (int i = 0; i < this.N; i++){
+                this.insertValues();
+                this.updateValues();
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
