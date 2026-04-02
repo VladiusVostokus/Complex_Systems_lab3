@@ -44,6 +44,7 @@ public class Main {
                 System.out.print("Connect to database\n");
             }
             stmt.execute(CREATE_TABLE);
+            long startTime = System.currentTimeMillis();
             t1.run();
             t2.run();
             t3.run();
@@ -53,6 +54,9 @@ public class Main {
             t1.join();
             t1.join();
             t1.join();
+            long endTime = System.currentTimeMillis();
+            long time = (endTime - startTime);
+            System.out.printf("%d ms\n", time);
             ResultSet result = stmt.executeQuery(SELECT);
             while(result.next()) {
                 System.out.print(result.getString("first_name") + " ");
