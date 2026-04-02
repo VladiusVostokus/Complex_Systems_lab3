@@ -37,7 +37,7 @@ public class T extends Thread {
     public void insertValues() throws SQLException {
         int houseId = generateRandom(100, 1000);
         String first_name = this.firstNames[generateRandom( 0, firstNames.length - 1)];
-        String last_name = this.firstNames[generateRandom( 0, lastNames.length - 1)];
+        String last_name = this.lastNames[generateRandom( 0, lastNames.length - 1)];
         PreparedStatement s = conn.prepareStatement(this.insert);
         s.setString(1, first_name);
         s.setString(2, last_name);
