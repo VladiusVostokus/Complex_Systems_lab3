@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.sql.*;
 import java.util.Random;
 
@@ -24,27 +25,35 @@ public class Main {
         Connection conn = null;
         Statement stmt = null;
         Random r = new Random();
+
         String INSERT_VALUE = """
             INSERT INTO Users(first_name, last_name, house_number) VALUES(?, ?, ?);
             """;
         String UPDATE_VALUE = """
             UPDATE Users SET house_number = ?
         """;
+        String[] QUERIES = {INSERT_VALUE, UPDATE_VALUE};
+        conn = DriverManager.getConnection(URL, "sa", "");
+
+        T t = new T(conn, QUERIES, firstNames, lastNames);
         try {
-            conn = DriverManager.getConnection(URL, "sa", "");
             stmt = conn.createStatement();
             if (conn != null) {
                 System.out.print("Connect to database\n");
             }
             stmt.execute(CREATE_TABLE);
-            insertValues(r, INSERT_VALUE, conn);
-            updateValues(r, UPDATE_VALUE, conn);
+            //insertValues(r, INSERT_VALUE, conn);
+            //updateValues(r, UPDATE_VALUE, conn);
+            t.run();
+            t.join();
             ResultSet result = stmt.executeQuery(SELECT);
             while(result.next()) {
                 System.out.print(result.getString("first_name"));
             }
             conn.close();
         } catch (SQLException e) {
+            e.printStackTrace();
+        } catch (InterruptedException e) {
             e.printStackTrace();
         }
     }
