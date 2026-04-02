@@ -24,7 +24,6 @@ public class Main {
     public static void main() throws SQLException {
         Connection conn = null;
         Statement stmt = null;
-        Random r = new Random();
 
         String INSERT_VALUE = """
             INSERT INTO Users(first_name, last_name, house_number) VALUES(?, ?, ?);
@@ -42,8 +41,6 @@ public class Main {
                 System.out.print("Connect to database\n");
             }
             stmt.execute(CREATE_TABLE);
-            //insertValues(r, INSERT_VALUE, conn);
-            //updateValues(r, UPDATE_VALUE, conn);
             t.run();
             t.join();
             ResultSet result = stmt.executeQuery(SELECT);
@@ -56,27 +53,5 @@ public class Main {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-    }
-
-    public static void insertValues(Random r, String sql, Connection c) throws SQLException {
-        int houseId = generateRandom(r, 100, 1000);
-        String first_name = firstNames[generateRandom(r, 0, firstNames.length - 1)];
-        String last_name = firstNames[generateRandom(r, 0, lastNames.length - 1)];
-        PreparedStatement s = c.prepareStatement(sql);
-        s.setString(1, first_name);
-        s.setString(2, last_name);
-        s.setInt(3, houseId);
-        s.executeUpdate();
-    };
-
-    public static void updateValues(Random r, String sql, Connection c) throws SQLException {
-        int houseId = generateRandom(r, 100, 1000);
-        PreparedStatement s = c.prepareStatement(sql);
-        s.setInt(1, houseId);
-    }
-
-    private static int generateRandom(Random r, int rangeMin, int rangeMax) {
-        int randomInt = r.nextInt(rangeMax - rangeMin + 1) + rangeMin;
-        return randomInt;
     }
 }
