@@ -45,15 +45,15 @@ public class Main {
             }
             stmt.execute(CREATE_TABLE);
             long startTime = System.currentTimeMillis();
-            t1.run();
-            t2.run();
-            t3.run();
-            t4.run();
+            t1.start();
+            t2.start();
+            t3.start();
+            t4.start();
 
             t1.join();
-            t1.join();
-            t1.join();
-            t1.join();
+            t2.join();
+            t3.join();
+            t4.join();
             long endTime = System.currentTimeMillis();
             long time = (endTime - startTime);
             System.out.printf("%d ms\n", time);
