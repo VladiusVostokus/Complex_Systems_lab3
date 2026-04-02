@@ -1,6 +1,4 @@
-import java.io.IOException;
 import java.sql.*;
-import java.util.Random;
 
 public class Main {
     static String URL = "jdbc:h2:mem:test";
@@ -34,18 +32,28 @@ public class Main {
         String[] QUERIES = {INSERT_VALUE, UPDATE_VALUE};
         conn = DriverManager.getConnection(URL, "sa", "");
 
-        T t = new T(conn, QUERIES, firstNames, lastNames);
+        T t1 = new T(conn, QUERIES, firstNames, lastNames);
+        T t2 = new T(conn, QUERIES, firstNames, lastNames);
+        T t3 = new T(conn, QUERIES, firstNames, lastNames);
+        T t4 = new T(conn, QUERIES, firstNames, lastNames);
         try {
             stmt = conn.createStatement();
             if (conn != null) {
                 System.out.print("Connect to database\n");
             }
             stmt.execute(CREATE_TABLE);
-            t.run();
-            t.join();
+            t1.run();
+            t2.run();
+            t3.run();
+            t4.run();
+
+            t1.join();
+            t1.join();
+            t1.join();
+            t1.join();
             ResultSet result = stmt.executeQuery(SELECT);
             while(result.next()) {
-                System.out.print(result.getString("first_name"));
+                System.out.print(result.getString("first_name") + " ");
             }
             conn.close();
         } catch (SQLException e) {
