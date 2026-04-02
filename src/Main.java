@@ -27,6 +27,9 @@ public class Main {
         String INSERT_VALUE = """
             INSERT INTO Users(first_name, last_name, house_number) VALUES(?, ?, ?);
             """;
+        String UPDATE_VALUE = """
+            UPDATE Users SET house_number = ?
+        """;
         try {
             conn = DriverManager.getConnection(URL, "sa", "");
             stmt = conn.createStatement();
@@ -35,6 +38,7 @@ public class Main {
             }
             stmt.execute(CREATE_TABLE);
             insertValues(r, INSERT_VALUE, conn);
+            updateValues(r, UPDATE_VALUE, conn);
             ResultSet result = stmt.executeQuery(SELECT);
             while(result.next()) {
                 System.out.print(result.getString("first_name"));
@@ -55,6 +59,12 @@ public class Main {
         s.setInt(3, houseId);
         s.executeUpdate();
     };
+
+    public static void updateValues(Random r, String sql, Connection c) throws SQLException {
+        int houseId = generateRandom(r, 100, 1000);
+        PreparedStatement s = c.prepareStatement(sql);
+        s.setInt(1, houseId);
+    }
 
     private static int generateRandom(Random r, int rangeMin, int rangeMax) {
         int randomInt = r.nextInt(rangeMax - rangeMin + 1) + rangeMin;
