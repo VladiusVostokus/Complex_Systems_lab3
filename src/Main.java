@@ -57,7 +57,7 @@ public class Main {
     };
 
     private static int generateRandom(Random r, int rangeMin, int rangeMax) {
-        int randomInt = rangeMin + (rangeMax - rangeMin) * r.nextInt();
+        int randomInt = r.nextInt(rangeMax - rangeMin + 1) + rangeMin;
         return randomInt;
     }
 }
