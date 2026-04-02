@@ -37,7 +37,7 @@ public class Main {
             insertValues(r, INSERT_VALUE, conn);
             ResultSet result = stmt.executeQuery(SELECT);
             while(result.next()) {
-                System.out.print(result.getInt("id"));
+                System.out.print(result.getString("first_name"));
             }
             conn.close();
         } catch (SQLException e) {
@@ -50,9 +50,9 @@ public class Main {
         String first_name = firstNames[generateRandom(r, 0, firstNames.length - 1)];
         String last_name = firstNames[generateRandom(r, 0, lastNames.length - 1)];
         PreparedStatement s = c.prepareStatement(sql);
-        s.setInt(1, houseId);
-        s.setString(2, first_name);
-        s.setString(3, last_name);
+        s.setString(1, first_name);
+        s.setString(2, last_name);
+        s.setInt(3, houseId);
         s.executeUpdate();
     };
 
