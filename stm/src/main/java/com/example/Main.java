@@ -59,9 +59,11 @@ public class Main {
             long endTime = System.currentTimeMillis();
             long time = (endTime - startTime);
             System.out.printf("%d ms\n", time);
-            ResultSet result = stmt.executeQuery(SELECT);
-            while(result.next()) {
-                System.out.print(result.getString("first_name") + " ");
+            if (n <= 4) {
+                ResultSet result = stmt.executeQuery(SELECT);
+                while(result.next()) {
+                    System.out.print(result.getString("first_name") + " ");
+                }
             }
             conn.close();
         } catch (SQLException e) {
