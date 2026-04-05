@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.Random;
+import org.multiverse.api.StmUtils;
 
 public class T extends Thread {
     private Connection conn;
@@ -44,14 +45,26 @@ public class T extends Thread {
         s.setString(1, first_name);
         s.setString(2, last_name);
         s.setInt(3, houseId);
-        s.executeUpdate();
+        StmUtils.atomic(() -> {
+            try {
+                s.executeUpdate();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        });
     };
 
     public void updateValues() throws SQLException {
         int houseId = generateRandom(100, 1000);
         PreparedStatement s = conn.prepareStatement(this.update);
         s.setInt(1, houseId);
-        s.executeUpdate();
+        StmUtils.atomic(() -> {
+            try {
+                s.executeUpdate();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        });
     }
 
     private int generateRandom(int rangeMin, int rangeMax) {
