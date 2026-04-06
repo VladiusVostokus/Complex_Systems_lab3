@@ -56,6 +56,7 @@ public class Main {
             t4.join();
             long endTime = System.currentTimeMillis();
             long time = (endTime - startTime);
+            System.out.println("================TOTAL TIME===================");
             System.out.printf("%d ms\n", time);
             if (n <= 4) {
                 ResultSet result = stmt.executeQuery(SELECT);
